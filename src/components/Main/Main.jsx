@@ -9,7 +9,7 @@ import Preloader from "../Preloader/Preloader.jsx";
 import "./Main.css";
 
 function Main({
-  onLoginClick,
+  onRegisterClick,
   searchKeyword,
   onSearchKeywordChange,
   articles,
@@ -69,7 +69,7 @@ function Main({
             key={currentUser?._id || "visitante"}
             articles={articles}
             keyword={searchKeyword}
-            onLoginClick={onLoginClick}
+            onRegisterClick={onRegisterClick}
           />
         )}
 

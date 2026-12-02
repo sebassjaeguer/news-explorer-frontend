@@ -7,7 +7,7 @@ import {
 } from "../../utils/MainApi.js";
 import "./NewsCardList.css";
 
-function NewsCardList({ articles = [], keyword, onLoginClick }) {
+function NewsCardList({ articles = [], keyword, onRegisterClick }) {
   const [visibleCount, setVisibleCount] = useState(3);
   const [savedArticles, setSavedArticles] = useState([]);
   const [pendingUrl, setPendingUrl] = useState("");
@@ -45,7 +45,7 @@ function NewsCardList({ articles = [], keyword, onLoginClick }) {
 
   async function handleToggleSave(article) {
     if (!token) {
-      onLoginClick();
+      onRegisterClick();
       return;
     }
 

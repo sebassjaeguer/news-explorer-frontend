@@ -12,7 +12,6 @@ import SavedNews from "../SavedNews/SavedNews.jsx";
 import Footer from "../Footer/Footer.jsx";
 import Login from "../Login/Login.jsx";
 import Register from "../Register/Register.jsx";
-import RegisterSuccess from "../RegisterSuccess/RegisterSuccess.jsx";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute.jsx";
 
 import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
@@ -215,7 +214,17 @@ function App() {
 
   async function handleRegister(data) {
     await register(data);
-    setActivePopup("register-success");
+
+    try {
+      await handleLogin({
+        email: data.email,
+        password: data.password,
+      });
+    } catch {
+      throw new Error(
+        "Tu cuenta fue creada, pero no se pudo iniciar sesión automáticamente. Usa el enlace «Inicia sesión» con el correo y la contraseña que acabas de registrar."
+      );
+    }
   }
 
   function handleLogout() {
@@ -258,7 +267,7 @@ function App() {
                 path="/"
                 element={
                   <Main
-                    onLoginClick={handleLoginClick}
+                    onRegisterClick={handleRegisterClick}
                     searchKeyword={searchKeyword}
                     onSearchKeywordChange={setSearchKeyword}
                     articles={articles}
@@ -302,12 +311,6 @@ function App() {
             onClose={handleClosePopup}
             onLoginClick={handleLoginClick}
             onRegister={handleRegister}
-          />
-
-          <RegisterSuccess
-            isOpen={activePopup === "register-success"}
-            onClose={handleClosePopup}
-            onLoginClick={handleLoginClick}
           />
         </div>
       </CurrentUserContext.Provider>

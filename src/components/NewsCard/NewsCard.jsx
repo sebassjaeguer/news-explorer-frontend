@@ -8,7 +8,7 @@ function NewsCard({
   isBusy,
   onToggleSave,
 }) {
-  let buttonLabel = "Inicia sesión para guardar artículos";
+  let buttonLabel = "Regístrate para guardar artículos";
 
   if (isSavedPage) {
     buttonLabel = "Eliminar de guardados";
@@ -34,11 +34,12 @@ function NewsCard({
           type="button"
           aria-label={buttonLabel}
           title={isLoggedIn ? buttonLabel : undefined}
-          aria-disabled={!isLoggedIn}
           data-tooltip={isLoggedIn ? undefined : buttonLabel}
-          aria-pressed={isSavedPage ? undefined : Boolean(isSaved)}
+          aria-pressed={
+            isLoggedIn && !isSavedPage ? Boolean(isSaved) : undefined
+          }
           disabled={isBusy}
-          onClick={isLoggedIn ? onToggleSave : undefined}
+          onClick={onToggleSave}
         >
           <svg
             className="news-card__save-icon"

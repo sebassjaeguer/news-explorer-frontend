@@ -7,26 +7,28 @@ function About() {
       <img
         className="about__image"
         src={authorImage}
-        alt="Autora sentada sobre el césped"
+        alt="Persona sentada sobre el césped"
         loading="lazy"
         decoding="async"
       />
 
       <div className="about__content">
         <h2 className="about__title">
-          Acerca del autor
+          Sobre mí
         </h2>
 
         <p className="about__description">
-          Este bloque describe al autor del proyecto.
-          Aquí debe indicar tu nombre, a qué te dedicas
-          y qué tecnologías de desarrollo conoces.
+          Soy Sebastián Medina y desarrollé News Explorer como proyecto
+          final de mi formación en desarrollo web con TripleTen.
+          En este proyecto trabajé con JavaScript, React, HTML y CSS
+          para crear una aplicación adaptable a diferentes dispositivos.
         </p>
 
         <p className="about__description">
-          También puedes hablar de tu experiencia con
-          Practicum, de lo que aprendiste allí y de cómo
-          puedes ayudar a los clientes potenciales.
+          También desarrollé el backend con Node.js, Express y MongoDB.
+          Integré la búsqueda de noticias, la autenticación de usuarios
+          y el guardado de artículos, y publiqué la aplicación en
+          Google Cloud con HTTPS.
         </p>
       </div>
     </section>

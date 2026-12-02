@@ -1,12 +1,19 @@
 # News Explorer — Frontend
 
-Proyecto final de TripleTen. Permite buscar noticias de los últimos siete días, crear una cuenta y guardar artículos para consultarlos después.
+Proyecto final de mi formación en desarrollo web con TripleTen. Permite buscar noticias de los últimos siete días, crear una cuenta y guardar artículos para consultarlos después.
 
 ## Enlaces
 
-- Aplicación: https://news-explorer-sebas.duckdns.org
-- API: https://news-explorer-api-sebas.duckdns.org
-- Repositorio del backend: https://github.com/sebassjaeguer/news-explorer-backend
+- [Aplicación publicada](https://news-explorer-sebas.duckdns.org)
+- [API](https://news-explorer-api-sebas.duckdns.org)
+- [Repositorio del frontend](https://github.com/sebassjaeguer/news-explorer-frontend)
+- [Repositorio del backend](https://github.com/sebassjaeguer/news-explorer-backend)
+
+## Sobre mí
+
+Soy Sebastián Medina. Durante mi formación en TripleTen desarrollé aplicaciones web utilizando JavaScript, React, HTML y CSS.
+
+En News Explorer construí tanto el frontend como el backend con Node.js, Express y MongoDB. Este proyecto me permitió integrar una API de noticias, implementar autenticación con JWT, gestionar artículos asociados a cada usuario y desplegar la aplicación en Google Cloud con HTTPS.
 
 ## Funciones
 
@@ -14,17 +21,22 @@ Proyecto final de TripleTen. Permite buscar noticias de los últimos siete días
 - Indicador de carga y mensajes de error o de búsqueda sin resultados.
 - Resultados de tres en tres con el botón Mostrar más.
 - Recuperación de la última búsqueda mediante localStorage.
-- Registro, inicio y cierre de sesión.
-- Modal de confirmación después del registro.
+- Registro con inicio de sesión automático al crear la cuenta.
+- Inicio y cierre de sesión.
+- Persistencia del token en localStorage y comprobación de la sesión con el backend.
 - Datos del usuario compartidos mediante CurrentUserContext.
 - Ruta de artículos guardados protegida mediante ProtectedRoute.
+- Apertura del formulario de registro al pulsar el marcador sin iniciar sesión.
 - Guardado y eliminación de artículos asociados a cada cuenta.
 - Contador de artículos y palabras clave ordenadas por frecuencia.
 - Diseño adaptable a escritorio, tableta y celular.
+- Imágenes del fondo y de la sección del autor optimizadas en WebP.
 
 ## Tecnologías
 
-React, React Router, JavaScript, CSS, Vite y ESLint.
+React, React Router, JavaScript, HTML, CSS, Vite y ESLint.
+
+Las solicitudes a las API se realizan mediante fetch.
 
 ## Requisitos
 
@@ -35,9 +47,8 @@ React, React Router, JavaScript, CSS, Vite y ESLint.
 ## Instalación
 
 ```sh
-git clone https://github.com/sebassjaeguer/news-explorer-frontend.git
+git clone --branch stage-react-auth https://github.com/sebassjaeguer/news-explorer-frontend.git
 cd news-explorer-frontend
-git switch stage-react-auth
 npm ci
 ```
 
@@ -49,7 +60,7 @@ VITE_NEWS_API_KEY=TU_CLAVE_DE_NEWS_API
 
 Sustituye el valor por tu clave de News API.
 
-Inicia el servidor de desarrollo:
+Inicia el backend siguiendo las instrucciones de su repositorio. Después, en otra terminal, inicia el frontend:
 
 ```sh
 npm run dev
@@ -63,7 +74,7 @@ Reinicia Vite después de cambiar las variables de entorno.
 
 Las solicitudes al backend están centralizadas en `src/utils/MainApi.js` y utilizan el prefijo `/api`.
 
-En desarrollo, Vite reenvía las solicitudes a `http://127.0.0.1:3001` y elimina el prefijo `/api`.
+En desarrollo, Vite reenvía las solicitudes a `http://127.0.0.1:3000` y elimina el prefijo `/api`.
 
 Por ejemplo:
 
@@ -72,12 +83,30 @@ Por ejemplo:
 
 En producción, Nginx realiza ese reenvío desde el dominio de la aplicación.
 
+## Registro y sesión
+
+Al completar correctamente el formulario de registro:
+
+1. Se envían los datos a `/signup` para crear la cuenta.
+2. Se envían el correo y la contraseña a `/signin`.
+3. Se guarda el token recibido en localStorage.
+4. Se actualizan los datos de CurrentUserContext.
+5. Se cierra el formulario y el usuario queda conectado.
+
+La contraseña no se guarda en localStorage.
+
+Si la cuenta se crea pero falla el inicio de sesión automático, se informa al usuario de que puede iniciar sesión con sus nuevas credenciales.
+
+Al volver a abrir la aplicación, el token se comprueba mediante una solicitud a `/users/me`.
+
+Al cerrar sesión, se elimina el token y se limpia el estado del usuario.
+
 ## Búsqueda de noticias
 
 Las solicitudes de noticias están en `src/utils/newsApi.js`.
 
 - En desarrollo se utiliza `https://newsapi.org/v2/everything`.
-- En la compilación de producción se utiliza el proxy indicado por TripleTen: `https://nomoreparties.co/news/v2/everything`.
+- En producción se utiliza el proxy indicado por TripleTen: `https://nomoreparties.co/news/v2/everything`.
 
 La búsqueda solicita noticias de los últimos siete días, en español y con un máximo de 100 resultados.
 
@@ -94,10 +123,6 @@ La búsqueda solicita noticias de los últimos siete días, en español y con un
 
 La aplicación está publicada en Google Cloud y se sirve mediante Nginx con HTTPS.
 
-Dirección pública:
-
-https://news-explorer-sebas.duckdns.org
-
 Para generar una nueva compilación:
 
 ```sh
@@ -113,7 +138,3 @@ En el servidor, los archivos generados dentro de `dist` se copian a:
 ```
 
 La configuración de Nginx permite abrir las rutas de React directamente y reenvía las solicitudes `/api/` al backend.
-
-## Autor
-
-Sebastian Medina.
